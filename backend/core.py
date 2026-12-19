@@ -77,5 +77,5 @@ def run_llm(query: str) -> Dict[str, Any]:
     }
 
 if __name__ == "__main__":
-    result = run_llm(query = "What are deep agents")
+    result = run_llm(query = "En donde esta la documentacion de langchain")
     print(result)
