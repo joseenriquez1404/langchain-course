@@ -92,5 +92,14 @@ async def main():
     url_batches = chunk_urls(urls, chunk_size = 20)
     all_docs = await async_extract(url_batches)
 
+    log_header("Document Ingestion: Starting text splitting")
+    log_info(
+        f" Text splitter: Splitting {len(all_docs)} documents into chunks of 4000 characters with 200 character overlap"
+    )
+
+    text_splitter = RecursiveCharacterTextSplitter(chunk_size = 4000, chunk_overlap = 200)
+    splitted_docs = text_splitter.split_documents(all_docs)
+    log_success(f"Text splitter: Successfully split into {len(splitted_docs)} chunks")
+
 if __name__ == "__main__":
     asyncio.run(main())
